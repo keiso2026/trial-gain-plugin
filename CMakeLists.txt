@@ -1,0 +1,67 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(TrialGain VERSION 1.0.0)
+
+# ---------------------------------------------------------------------------
+# JUCE (fetched automatically by CMake; no need to install it manually)
+# ---------------------------------------------------------------------------
+include(FetchContent)
+
+FetchContent_Declare(
+    JUCE
+    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+    GIT_TAG        8.0.10
+    GIT_SHALLOW    TRUE
+)
+
+FetchContent_MakeAvailable(JUCE)
+
+# ---------------------------------------------------------------------------
+# Plugin target
+#   Formats: VST3 + AU (macOS) + Standalone
+#   On Linux the AU format is automatically skipped by JUCE.
+# ---------------------------------------------------------------------------
+juce_add_plugin(TrialGain
+    COMPANY_NAME            "Keiso"
+    COMPANY_COPYRIGHT       "Copyright (c) 2026 Keiso"
+    BUNDLE_ID               "com.keiso.trialgain"
+    PLUGIN_MANUFACTURER_CODE Keis
+    PLUGIN_CODE             Trgn
+    FORMATS                 VST3 AU Standalone
+    PRODUCT_NAME            "TrialGain"
+    DESCRIPTION             "Simple stereo gain utility"
+    IS_SYNTH                FALSE
+    NEEDS_MIDI_INPUT        FALSE
+    NEEDS_MIDI_OUTPUT       FALSE
+    IS_MIDI_EFFECT          FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+    COPY_PLUGIN_AFTER_BUILD FALSE
+    VST3_CATEGORIES         Fx Utility
+    AU_MAIN_TYPE            kAudioUnitType_Effect
+)
+
+juce_generate_juce_header(TrialGain)
+
+target_sources(TrialGain
+    PRIVATE
+        Source/PluginProcessor.cpp
+        Source/PluginEditor.cpp
+)
+
+target_compile_definitions(TrialGain
+    PUBLIC
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0
+        JUCE_VST3_CAN_REPLACE_VST2=0
+)
+
+target_link_libraries(TrialGain
+    PRIVATE
+        juce::juce_audio_utils
+        juce::juce_audio_processors
+        juce::juce_gui_basics
+    PUBLIC
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_lto_flags
+        juce::juce_recommended_warning_flags
+)
