@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.22)
 
+# Minimum macOS version: 10.13 (High Sierra) on Intel.
+# The arm64 (Apple Silicon) slice automatically gets 11.0 as its minimum,
+# because no Apple Silicon Mac runs an older macOS.
+# This must be set before project().
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
+
 project(TrialGain VERSION 1.0.0)
 
 # ---------------------------------------------------------------------------
