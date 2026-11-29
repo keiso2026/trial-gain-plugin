@@ -12,11 +12,12 @@ GitHub Actions の macOS ランナーでビルドして、Mac 用の VST3 / AU �
   - 音量が滑らかに変化するようスムージング処理が入っているので、つまみを動かしても「ジッパーノイズ」（プチプチというノイズ）は出ません
 - **画面**: ロータリーつまみ1個と、現在の dB 値の表示だけのシンプルなものです
 - **形式**: VST3 と AU（Audio Unit）の両方をビルドします
+- **動作環境**: macOS 10.13（High Sierra）以降（Intel Mac）／ macOS 11（Big Sur）以降（Apple Silicon Mac）。ユニバーサルバイナリです。したがって macOS 10.15 Catalina でも動作します。最低バージョンはビルド設定で 10.13 に固定しています（`CMAKE_OSX_DEPLOYMENT_TARGET=10.13`）
 
 ## ビルドの仕組み
 
 このプロジェクトを GitHub に置くと、`.github/workflows/build.yml` の設定により、
-GitHub の Mac（macos-14 ランナー）が自動でビルドします。
+GitHub の Mac（macos-15 ランナー）が自動でビルドします。
 Apple Silicon / Intel 両対応のユニバーサルバイナリです。
 JUCE 本体はビルド時に自動でダウンロードされるので、リポジトリにはこのプロジェクトのファイルだけを置けば大丈夫です。
 
@@ -90,7 +91,7 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/TrialGain.com
 Mac に Xcode と CMake があれば、手元でもビルドできます。
 
 ```sh
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
 cmake --build build --config Release
 ```
 
