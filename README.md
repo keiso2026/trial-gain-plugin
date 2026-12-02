@@ -5,7 +5,7 @@ GitHub Actions の macOS ランナーでビルドして、Mac 用の VST3 / AU �
 
 ## このプラグインについて
 
-- **名前**: TrialGain（メーカー名: Keiso）
+- **名前**: TrialGain（メーカー名: keiso）
 - **パラメーターは1つだけ**: Gain（ゲイン）
   - 範囲: **-60 dB ～ +12 dB**、初期値 **0 dB**
   - DAW からオートメーションできます
@@ -83,7 +83,7 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/TrialGain.com
 ### 7. Studio One で確認する
 
 1. Studio One を起動します（起動時に新しいプラグインがスキャンされます）
-2. エフェクト一覧に **TrialGain**（Keiso 製）が表示されれば成功です
+2. エフェクト一覧に **TrialGain**（keiso 製）が表示されれば成功です
 3. トラックに挿して、つまみを回すと音量が変わり、dB 表示も追従します
 
 ## ローカルでビルドする場合（参考）
@@ -108,3 +108,11 @@ cmake --build build --config Release
 └── .github/workflows/
     └── build.yml             GitHub Actions の自動ビルド設定
 ```
+
+## ライセンス
+
+Copyright (C) 2026 keiso
+
+このプロジェクトはフリーソフトウェアです。GNU Affero General Public License v3.0（AGPL-3.0）の条件のもとで利用できます。全文は同梱の LICENSE ファイルをご覧ください。
+
+フレームワークには JUCE 8 を使用しており、JUCE の AGPLv3 オープンソースライセンスのもとで利用しています。
